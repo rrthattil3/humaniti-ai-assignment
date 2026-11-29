@@ -3,7 +3,7 @@ from app.ai.rubric import rubric_text
 
 SCHEMA = {
     "quality_label": "Poor|Average|Good|Excellent",
-    "reasons": ["specific observation grounded in evidence; cover criteria and label justification"],
+    "reasons": ["specific observation grounded in evidence; cover all criteria and label justification"],
     "notable_moments": [{"time": "HH:MM:SS or section", "observation": "..."}],
     "possible_improvements": ["actionable suggestion tied to observed gap"],
 }
@@ -11,26 +11,23 @@ SCHEMA = {
 
 def _evidence_type(evidence: dict) -> str:
     if evidence.get("frames"):
-        return "transcript_plus_sampled_frames (frames are sampled evidence, not continuous video)"
+        return "transcript_plus_sampled_frames (sampled visual evidence, not continuous video/audio waveform)"
     return "transcript_only (no audio waveform/tone, no visual frames)"
 
 
 def rules_text(evidence: dict) -> str:
-    etype = _evidence_type(evidence)
-    return f"""Evidence type: {etype}
+    return f"""Evidence type: {_evidence_type(evidence)}
 Rules:
 - quality_label must be exactly one of Poor/Average/Good/Excellent.
-- Evaluate observable criteria: clarity, engagement/rapport, pacing/delivery, setup/audio/video (if observable), learning value.
-- Transcript-only evidence CAN be Excellent/Good/Average/Poor based on speech evidence. If transcript-only, include a reason stating audio/video/setup are not observable from available evidence.
-- Do NOT penalize unobservable modalities. Never infer tone, face visibility, background, camera state, or audio quality from transcript alone.
-- DO detect audio/communication issues from transcript cues: repeated "can you hear me?/I can't hear you", requests to repeat, garbled/misplaced words, unnatural broken phrasing, long unexplained gaps between timestamps. Cite these as evidence when present.
-- Be fair and evidence-based: not generous, not punitive. Absence of evidence is not evidence of quality or poor quality.
+- Cover all 5 criteria in reasons: teaching clarity, engagement/rapport, pacing/structure, communication/setup cues, learning value. Include why chosen and why not higher.
+- Assess session structure: intro/rapport/onboarding, middle teaching/activity, closing/recap/HW/next steps. Missing parts are observable gaps.
+- Evaluate communication friction by frequency/impact: isolated check is minor; repeated can't-hear/repeat/garbled/long gaps are noticeable/severe.
+- Flag professionalism/management issues: disorganized start, topic confusion, unprofessional/frustrated language, chaotic waiting.
+- Do not infer quality from praise words or activity type alone. Use concrete evidence.
+- Transcript-only CAN be Excellent when speech clearly supports it; include reason stating audio/video/setup not observable. Never infer unobservable modalities.
 - Do not default to Good. Weak/known quality issue sessions are NEVER Good or Excellent.
-- Major transcript-observable gaps (no intro/rapport, jumped straight into content, disorganized/chaotic start, unprofessional language, very low interaction, no recap/conclusion) must pull label down.
-- In reasons, cite concrete evidence for strengths AND weaknesses; include why chosen and why not higher.
 - notable_moments: HH:MM:SS - observation when timestamps exist; otherwise section/excerpt.
-- possible_improvements: actionable and tied to observed gaps.
-- Return ONLY valid JSON matching the schema."""
+- possible_improvements: actionable and tied to observed gaps. Return ONLY valid JSON."""
 
 
 def evidence_text(evidence: dict) -> str:

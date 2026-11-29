@@ -1,19 +1,18 @@
-import re
 from app.config import LABELS
 from app.utils.log import get_logger
 from app.utils.timefmt import ensure_moment_line
 
 logger = get_logger(__name__)
 SEVERE = ["camera off", "camera was turned off", "face not visible", "can't see his face",
-          "no 8x8 background", "without background", "missing background",
-          "inaudible", "poor audio", "audio is poor",
-          "known quality issue", "repeated quality issues", "directly entered without proper rapport"]
+          "no 8x8 background", "without background", "missing background", "inaudible",
+          "poor audio", "audio is poor", "known quality issue", "repeated quality issues",
+          "unprofessional language", "chaotic start", "pervasive communication breakdown"]
 VERY_SEVERE = ["face not visible", "can't see his face", "no 8x8 background", "without background",
-               "known quality issue", "repeated quality issues", "inaudible"]
+               "known quality issue", "repeated quality issues", "inaudible", "chaotic start"]
 WEAK = ["jumped straight into", "without proper rapport", "no proper intro", "no warm intro",
-        "disorganized start", "chaotic start", "unprofessional language", "expressions of frustration",
-        "no meaningful interaction", "very low interaction", "no conclusion", "no recap",
-        "no time for new joiners", "no self-introduction", "without a proper rapport"]
+        "disorganized start", "abrupt ending", "no clear closing", "no recap", "no homework",
+        "no time for new joiners", "no self-introduction", "repeated can you hear",
+        "repeated can't hear", "repeated requests to repeat", "very low interaction"]
 
 
 def clean_label(value: str) -> str:

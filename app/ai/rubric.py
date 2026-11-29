@@ -1,29 +1,28 @@
 CRITERIA = [
-    "Teaching clarity: goal/structure, clear explanation, checks for understanding, handles confusion.",
-    "Engagement & rapport: warm intro, names/rapport, individual attention, pleasant/energetic interaction, new-joiner onboarding.",
-    "Pacing & delivery: steady flow, clear intro/conclusion, no long dead air, transitions, time management.",
-    "Audio/video/setup: audible audio, camera/face visible, 8x8 background, lighting, screen/content when observable. From transcript, infer audio issues only from explicit cues: repeated 'can't hear/can you hear', garbled/misplaced words, unnatural phrasing, long unexplained gaps.",
-    "Learning value: purpose, progression, practice/application, recap, homework/follow-up when apt.",
+    "Teaching clarity: clear goal/explanation, checks understanding, responds to confusion, effective use of examples/practice.",
+    "Engagement & rapport: warm intro, names/personal check-in, individual attention, encourages participation, handles new joiners.",
+    "Pacing & structure: managed start, smooth transitions, active middle, recap/HW/clear closing; no long dead air or abrupt end.",
+    "Communication/setup cues: from transcript detect repeated 'can't hear/can you hear/repeat', garbled text, long gaps; from visuals/audio when observable note setup/clarity.",
+    "Learning value: purpose, progression, practice/application, feedback/correction, recap/homework/follow-up.",
 ]
 
 LABELS = {
-    "Excellent": "Strong observable evidence: warm rapport, individual attention, clear teaching, active engagement, solid learning value/structure; minimal gaps.",
-    "Good": "Solid class; most observable criteria met with clear evidence; minor gaps only (e.g. slightly low energy, missing HW/recap, small clarity issue).",
-    "Average": "Functional but repeated noticeable gaps affecting learning: weak energy/rapport, clarity issues, weak onboarding, pacing gaps, missing HW/follow-up, or noticeable audio-issue cues in transcript.",
-    "Poor": "Severe/known quality issues or major gaps harming learning: no real rapport/intro, chaotic start, unprofessional language, very low interaction/learning, or severe observed/setup/audio issues.",
+    "Excellent": "Strong observable evidence across rapport, individual attention, clear teaching, structure, and learning value; minimal friction.",
+    "Good": "Solid class with clear teaching/interaction; most criteria met; minor gaps only (small friction, missing HW/recap, slight energy dip).",
+    "Average": "Functional but repeated noticeable gaps: limited rapport, weak structure/closure, repeated communication friction, uneven engagement, missing follow-up.",
+    "Poor": "Major/severe gaps harming learning: chaotic/disorganized start, no rapport/intro, jumped into content, unprofessional language, pervasive communication breakdown, very low interaction/learning.",
 }
 
 
 def _calibration() -> str:
-    return """Calibration (fair, evidence-based):
-- Choose the label best supported by observable evidence. Do not default to Good.
-- Excellent is possible from transcript-only evidence when speech clearly shows strong rapport, individual attention, clear teaching, engagement, and learning value; explicitly note unobservable modalities.
-- Do NOT penalize unobservable modalities. Mark them "not observable from available evidence".
-- Transcript-observable audio/quality cues: frequent "can you hear me?/I can't hear you/audio issue", garbled or misplaced words, unnatural/broken phrasing, long pauses/gaps between timestamps, repeated requests to repeat. Treat repeated cues as noticeable/severe gaps.
-- Transcript-observable Poor signals: no warm intro/rapport, jumped straight into lesson/revision, disorganized/chaotic start, unprofessional/frustrated language, no meaningful interaction, no conclusion/recap, very low learning value, severe audio-issue cues.
-- Transcript-observable Average signals: limited rapport/energy, weak onboarding, repeated clarity/pacing issues, missing HW/recap/follow-up, interaction present but uneven, noticeable audio-issue cues.
-- Good requires clear evidence most criteria met and no major gap harming learning.
-- Weak/known quality issue sessions are NEVER Good or Excellent. Severe observed setup/audio issues => Poor."""
+    return """Calibration (evidence-based, transcript-aware):
+- Choose the lowest label fully supported by observable evidence. Do not default to Good.
+- Excellent is possible from transcript-only when speech clearly shows warm rapport, individual attention, clear teaching, structure, and learning value; note unobservable modalities.
+- Do NOT penalize unobservable modalities. Never infer tone/camera/background/audio quality from transcript alone.
+- Communication friction: isolated check = neutral/minor; repeated can't-hear/repeat/garbled/long gaps = noticeable; pervasive breakdown blocking learning = severe.
+- Professionalism/management: disorganized start, topic confusion, unprofessional/frustrated language, chaotic waiting are major negative signals.
+- Do not infer quality from praise words or activity type alone; evaluate structure, inclusion, clarity, and completion.
+- Good requires most criteria clearly met with no major gap. Weak/known quality issue sessions are NEVER Good or Excellent."""
 
 
 def rubric_text() -> str:
